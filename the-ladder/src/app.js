@@ -34,7 +34,7 @@ const item=e=>`<details><summary><b>${esc(e.act)}</b><span>${esc(stdOf(e))}</spa
 /* ---------- home ---------- */
 function home(){
   const best=store.get("best",0);
-  app.innerHTML=`<h1>The Ladder</h1><p class="lead">How much do you need before you act?</p>
+  app.innerHTML=`<h1>The Ladder</h1><p class="lead">Border Patrol calls. How much do you need?</p>
   <div class="ladder">${[3,2,1,0].map(k=>{const l=ACTIONS.filter(e=>e.rung===k);return `<button class="rung" data-k="${k}" aria-label="${RUNGS[k].name}: see ${l.length} actions"><span><b>${RUNGS[k].name}</b><small>${esc(RUNGS[k].tip)}</small></span><span class="n">${l.filter(solid).length}/${l.length}</span></button>`}).join("")}</div>
   <button class="big" id="go">Climb: 10 quick calls</button>
   <p class="foot">${best?`Best climb: ${best} of 10. `:""}The numbers show how many you know cold. Tap a rung to see its actions.</p>
@@ -78,7 +78,7 @@ function hits(){
 }
 function look(){
   const ch=[[null,"All"],[0,"No suspicion"],[1,"Reasonable suspicion"],[2,"Probable cause"],[3,"Warrant"],["own","Special rules"]];
-  app.innerHTML=`<h1>Look It Up</h1><input class="find" id="find" type="search" placeholder="car, house, dog, phone" aria-label="Search actions" autocomplete="off" value="${esc(LOOK.q)}">
+  app.innerHTML=`<h1>Look It Up</h1><input class="find" id="find" type="search" placeholder="checkpoint, van, house, dog" aria-label="Search actions" autocomplete="off" value="${esc(LOOK.q)}">
   <div class="chips">${ch.map(([v,t],i)=>`<button class="chip ${LOOK.r===v?"on":""}" aria-pressed="${LOOK.r===v}" data-i="${i}">${t}</button>`).join("")}</div><div id="hits">${hits()}</div>`;
   $("find").oninput=e=>{LOOK.q=e.target.value;$("hits").innerHTML=hits()};
   app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{LOOK.r=ch[+b.dataset.i][0];look()});
